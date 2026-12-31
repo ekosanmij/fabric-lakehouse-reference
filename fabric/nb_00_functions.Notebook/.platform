@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_00_functions",
+    "description": "Transforms and checks used by the other notebooks"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5ae26926-fef8-562f-8ed2-535eaef1720f"
+  }
+}

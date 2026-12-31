@@ -1,0 +1,10 @@
+/// Set both parameters to your own ids after the first sync, and add a deployment rule for each stage
+expression WorkspaceId = "00000000-0000-0000-0000-000000000000" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+
+expression LakehouseId = "00000000-0000-0000-0000-000000000000" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+
+expression OneLake =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/" & WorkspaceId & "/" & LakehouseId, [HierarchicalNavigation = true])
+		in
+		    Source

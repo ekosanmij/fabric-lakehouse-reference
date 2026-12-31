@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Maintain",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {"timeout": "0.03:00:00", "retry": 0, "retryIntervalInSeconds": 300, "secureOutput": false, "secureInput": false},
+        "typeProperties": {"notebookId": "e0a6d3b9-63ae-58ea-a552-c987887480d6", "workspaceId": "00000000-0000-0000-0000-000000000000"}
+      }
+    ]
+  }
+}

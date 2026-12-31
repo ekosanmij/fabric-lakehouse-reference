@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_01_land",
+    "description": "Download one Price Paid file and keep it unchanged in Files"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b687a3af-86a0-5c08-b266-c6a359fdb784"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "headline",
+  "position": {"x": 20, "y": 20, "z": 0, "width": 760, "height": 120},
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Sale"}}, "Property": "Median price"}},
+              "queryRef": "Sale.Median price"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Sale"}}, "Property": "Median price change"}},
+              "queryRef": "Sale.Median price change"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Sale"}}, "Property": "Sales"}},
+              "queryRef": "Sale.Sales"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Sale"}}, "Property": "New build share"}},
+              "queryRef": "Sale.New build share"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

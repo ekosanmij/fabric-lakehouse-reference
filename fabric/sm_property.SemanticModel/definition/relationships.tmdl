@@ -1,0 +1,11 @@
+relationship sale_date
+	fromColumn: Sale.date_key
+	toColumn: Date.date_key
+
+relationship sale_location
+	fromColumn: Sale.location_key
+	toColumn: Location.location_key
+
+relationship sale_property
+	fromColumn: Sale.property_key
+	toColumn: Property.property_key

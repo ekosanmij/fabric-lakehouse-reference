@@ -1,0 +1,81 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Land",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {"timeout": "0.03:00:00", "retry": 1, "retryIntervalInSeconds": 300, "secureOutput": false, "secureInput": false},
+        "typeProperties": {
+          "notebookId": "b687a3af-86a0-5c08-b266-c6a359fdb784",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "load_month": {
+              "value": {
+                "value": "@if(empty(pipeline().parameters.load_month), formatDateTime(pipeline().TriggerTime, 'yyyy-MM'), pipeline().parameters.load_month)",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "load_type": {"value": {"value": "@pipeline().parameters.load_type", "type": "Expression"}, "type": "string"},
+            "file_name": {"value": {"value": "@pipeline().parameters.file_name", "type": "Expression"}, "type": "string"}
+          }
+        }
+      },
+      {
+        "name": "Bronze",
+        "type": "TridentNotebook",
+        "dependsOn": [{"activity": "Land", "dependencyConditions": ["Succeeded"]}],
+        "policy": {"timeout": "0.03:00:00", "retry": 0, "retryIntervalInSeconds": 300, "secureOutput": false, "secureInput": false},
+        "typeProperties": {
+          "notebookId": "72986ec7-23f3-5776-9c1d-fed9ba7218be",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "load_month": {
+              "value": {
+                "value": "@if(empty(pipeline().parameters.load_month), formatDateTime(pipeline().TriggerTime, 'yyyy-MM'), pipeline().parameters.load_month)",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "load_type": {"value": {"value": "@pipeline().parameters.load_type", "type": "Expression"}, "type": "string"},
+            "file_name": {"value": {"value": "@pipeline().parameters.file_name", "type": "Expression"}, "type": "string"}
+          }
+        }
+      },
+      {
+        "name": "Silver",
+        "type": "TridentNotebook",
+        "dependsOn": [{"activity": "Bronze", "dependencyConditions": ["Succeeded"]}],
+        "policy": {"timeout": "0.03:00:00", "retry": 0, "retryIntervalInSeconds": 300, "secureOutput": false, "secureInput": false},
+        "typeProperties": {
+          "notebookId": "e4b4a3a0-ff0d-5524-8751-f89191d63d26",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "load_month": {
+              "value": {
+                "value": "@if(empty(pipeline().parameters.load_month), formatDateTime(pipeline().TriggerTime, 'yyyy-MM'), pipeline().parameters.load_month)",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "load_type": {"value": {"value": "@pipeline().parameters.load_type", "type": "Expression"}, "type": "string"},
+            "file_name": {"value": {"value": "@pipeline().parameters.file_name", "type": "Expression"}, "type": "string"}
+          }
+        }
+      },
+      {
+        "name": "Gold",
+        "type": "TridentNotebook",
+        "dependsOn": [{"activity": "Silver", "dependencyConditions": ["Succeeded"]}],
+        "policy": {"timeout": "0.03:00:00", "retry": 0, "retryIntervalInSeconds": 300, "secureOutput": false, "secureInput": false},
+        "typeProperties": {"notebookId": "52067760-a3ed-57ac-999e-0b5b8b9ec7bb", "workspaceId": "00000000-0000-0000-0000-000000000000"}
+      }
+    ],
+    "parameters": {
+      "load_type": {"type": "string", "defaultValue": "change"},
+      "load_month": {"type": "string", "defaultValue": ""},
+      "file_name": {"type": "string", "defaultValue": ""}
+    }
+  }
+}

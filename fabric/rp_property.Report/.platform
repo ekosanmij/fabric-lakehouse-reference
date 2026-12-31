@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rp_property",
+    "description": "House prices and sales in England and Wales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ca33a72f-176b-5731-92e6-e46637a51d57"
+  }
+}

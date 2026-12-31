@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sales_by_year",
+  "position": {"x": 20, "y": 440, "z": 0, "width": 760, "height": 260},
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{"field": {"Column": {"Expression": {"SourceRef": {"Entity": "Date"}}, "Property": "Year"}}, "queryRef": "Date.Year"}]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Sale"}}, "Property": "Sales"}},
+              "queryRef": "Sale.Sales"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

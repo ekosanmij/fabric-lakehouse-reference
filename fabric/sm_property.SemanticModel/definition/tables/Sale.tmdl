@@ -1,0 +1,49 @@
+table Sale
+
+	measure Sales = COUNTROWS(Sale)
+		formatString: #,##0
+
+	/// Standard sales only, without repossessions and transfers to companies
+	measure 'Median price' = CALCULATE(MEDIAN(Sale[Price]), KEEPFILTERS(Property[Category] = "Standard"))
+		formatString: £#,##0
+
+	measure 'Median price last year' = CALCULATE([Median price], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: £#,##0
+
+	measure 'Median price change' = DIVIDE([Median price] - [Median price last year], [Median price last year])
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'New build share' = DIVIDE(CALCULATE([Sales], KEEPFILTERS(Property[New build] = "New build")), [Sales])
+		formatString: 0.0%
+
+	column Price
+		dataType: int64
+		isHidden
+		formatString: £#,##0
+		summarizeBy: none
+		sourceColumn: price
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column location_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column property_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: property_key
+
+	partition Sale = entity
+		mode: directLake
+		source
+			entityName: fact_sale
+			schemaName: gold
+			expressionSource: OneLake

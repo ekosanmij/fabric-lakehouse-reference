@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_03_silver",
+    "description": "Type, check and merge the sales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4b4a3a0-ff0d-5524-8751-f89191d63d26"
+  }
+}

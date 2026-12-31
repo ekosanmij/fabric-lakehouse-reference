@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pick_type",
+  "position": {"x": 1040, "y": 20, "z": 0, "width": 220, "height": 120},
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {"Column": {"Expression": {"SourceRef": {"Entity": "Property"}}, "Property": "Property type"}},
+              "queryRef": "Property.Property type"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
